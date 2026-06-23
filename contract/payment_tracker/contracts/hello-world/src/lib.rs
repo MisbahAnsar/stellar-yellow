@@ -1,7 +1,7 @@
 #![no_std]
 
 use soroban_sdk::{
-    contract, contractimpl, contracttype, symbol_short,
+    contract, contractimpl, contracttype, contracterror, symbol_short,
     Address, Env, Vec, panic_with_error,
 };
 
@@ -21,15 +21,13 @@ pub struct Payment {
 }
 
 /// Error codes
-#[contracttype]
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[contracterror]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, PartialOrd, Ord)]
 #[repr(u32)]
 pub enum Error {
     PaymentNotFound = 1,
     InvalidRange = 2,
 }
-
-const COUNT_KEY: &str = "COUNT";
 
 #[contractimpl]
 impl PaymentTracker {
@@ -43,7 +41,7 @@ impl PaymentTracker {
         // Get current payment count
         let mut count: u32 = env.storage()
             .persistent()
-            .get(&symbol_short!(COUNT_KEY))
+            .get(&symbol_short!("COUNT"))
             .unwrap_or(0);
 
         count += 1;
@@ -66,7 +64,7 @@ impl PaymentTracker {
         // Update total count
         env.storage()
             .persistent()
-            .set(&symbol_short!(COUNT_KEY), &count);
+            .set(&symbol_short!("COUNT"), &count);
 
         // Emit enhanced event with payment ID and timestamp
         env.events().publish(
@@ -101,7 +99,7 @@ impl PaymentTracker {
     pub fn get_total(env: Env) -> u32 {
         env.storage()
             .persistent()
-            .get(&symbol_short!(COUNT_KEY))
+            .get(&symbol_short!("COUNT"))
             .unwrap_or(0)
     }
 
