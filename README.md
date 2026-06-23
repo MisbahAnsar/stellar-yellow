@@ -110,13 +110,35 @@ Level 2 submission checklist and requirements live in the parent directory: `../
 
 ## Configuration
 
-Set environment variables in `frontend/.env`:
+Set these in your **Vercel project settings** (or a local `.env` file — never commit it).
 
-```env
-VITE_CONTRACT_ID=CC5RS5GXAPO7NW27U65XXHKSEWO4ODYX5WLYDHCPBOX4XVXBP7LRFWQ2
-VITE_BACKEND_URL=http://localhost:4000
-VITE_NETWORK=TESTNET
-```
+### Frontend (`misbahtwts-yellow.vercel.app`)
+
+| Variable | Value |
+|----------|--------|
+| `VITE_CONTRACT_ID` | `CC5RS5GXAPO7NW27U65XXHKSEWO4ODYX5WLYDHCPBOX4XVXBP7LRFWQ2` |
+| `VITE_BACKEND_URL` | `https://stellarback.vercel.app` |
+| `VITE_NETWORK` | `TESTNET` |
+
+**Local dev:** create `frontend/.env` with `VITE_BACKEND_URL=http://localhost:4000` (gitignored).
+
+### Backend (`stellarback.vercel.app`)
+
+| Variable | Value |
+|----------|--------|
+| `CONTRACT_ID` | `CC5RS5GXAPO7NW27U65XXHKSEWO4ODYX5WLYDHCPBOX4XVXBP7LRFWQ2` |
+| `FRONTEND_URL` | `https://misbahtwts-yellow.vercel.app` |
+
+`PORT` and `VERCEL` are set automatically by Vercel. CORS already allows the frontend URL above.
+
+### Vercel project setup
+
+| Project | Root Directory | URL |
+|---------|----------------|-----|
+| Frontend | `frontend` | https://misbahtwts-yellow.vercel.app |
+| Backend | `backend` | https://stellarback.vercel.app |
+
+If the frontend Root Directory is the repo root instead, the root `vercel.json` will build from `frontend/` automatically.
 
 ---
 

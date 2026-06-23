@@ -406,6 +406,26 @@ app.get("/api/events/stream", async (req, res) => {
 });
 
 /**
+ * GET /
+ * API root — confirms deployment is live
+ */
+app.get("/", (req, res) => {
+  res.json({
+    name: "Stellar Payment Tracker API",
+    status: "running",
+    network: "TESTNET",
+    endpoints: {
+      health: "/api/health",
+      prepareTransaction: "POST /api/prepare-transaction",
+      submitTransaction: "POST /api/submit-transaction",
+      transactionStatus: "GET /api/transaction-status/:hash",
+      payments: "GET /api/payments",
+      events: "GET /api/events/stream",
+    },
+  });
+});
+
+/**
  * GET /api/health
  * Health check endpoint
  */
